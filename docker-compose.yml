@@ -1,0 +1,32 @@
+
+
+services:
+  db:
+    image: postgres:16
+    container_name: notes-db
+    restart: always
+    environment:
+      POSTGRES_USER: admin
+      POSTGRES_PASSWORD: password
+      POSTGRES_DB: postgresnotes
+    ports:
+      - "5432:5432"
+    volumes:
+      - db-data:/var/lib/postgresql/data
+
+  api:
+    build: .
+    container_name: notes-api
+    depends_on:
+      - db
+    environment:
+      DB_HOST: db
+      DB_PORT: 5432
+      DB_USER: admin
+      DB_PASSWORD: password
+      DB_NAME: postgresnotes
+    ports:
+      - "8080:8080"
+
+volumes:
+  db-data:
